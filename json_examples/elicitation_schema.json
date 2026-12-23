@@ -1,0 +1,124 @@
+{
+  "description": "Form-mode elicitation with a multi-field schema, URL-mode elicitation, and the host's answers",
+  "ticket_request": {
+    "jsonrpc": "2.0",
+    "id": 60,
+    "method": "elicitation/create",
+    "params": {
+      "message": "12 findings are not fixed. Create tickets?",
+      "requestedSchema": {
+        "type": "object",
+        "properties": {
+          "project_key": {
+            "type": "string",
+            "title": "Ticket project key",
+            "description": "e.g. SEC"
+          },
+          "min_severity": {
+            "type": "string",
+            "title": "Minimum severity",
+            "enum": [
+              "critical",
+              "high",
+              "medium"
+            ]
+          },
+          "assignee_team": {
+            "type": "string",
+            "title": "Owning team"
+          },
+          "notify_channel": {
+            "type": "string",
+            "title": "Notification channel",
+            "enum": [
+              "#security",
+              "#devops",
+              "none"
+            ]
+          },
+          "include_snippets": {
+            "type": "boolean",
+            "title": "Include code snippets in tickets",
+            "default": false
+          }
+        },
+        "required": [
+          "project_key",
+          "min_severity"
+        ]
+      }
+    }
+  },
+  "ticket_response": {
+    "jsonrpc": "2.0",
+    "id": 60,
+    "result": {
+      "action": "accept",
+      "content": {
+        "project_key": "SEC",
+        "min_severity": "high",
+        "assignee_team": "AppSec",
+        "notify_channel": "#security",
+        "include_snippets": false
+      }
+    }
+  },
+  "apply_patch_request": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "method": "elicitation/create",
+    "params": {
+      "message": "Apply fix in app.py:10?\n- API_KEY = \"sk_live_51H8exampleKEY0000demo\"\n+ API_KEY = os.environ[\"API_KEY\"]\nWhy: Read the secret from the environment (or a vault) and rotate the leaked value. (CWE-798 Hard-coded credentials: never embed secrets in source)",
+      "requestedSchema": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "title": "Decision",
+            "enum": [
+              "apply",
+              "skip"
+            ]
+          },
+          "create_backup": {
+            "type": "boolean",
+            "title": "Keep a .bak backup of the file",
+            "default": true
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      }
+    }
+  },
+  "apply_patch_response": {
+    "jsonrpc": "2.0",
+    "id": 12,
+    "result": {
+      "action": "accept",
+      "content": {
+        "decision": "apply",
+        "create_backup": true
+      }
+    }
+  },
+  "url_mode_request": {
+    "jsonrpc": "2.0",
+    "id": 59,
+    "method": "elicitation/create",
+    "params": {
+      "mode": "url",
+      "message": "Authorise the ticketing system (opens your browser)",
+      "url": "https://tickets.example.com/oauth/authorize?client=mcp-security",
+      "elicitationId": "elic-oauth-1"
+    }
+  },
+  "url_mode_response": {
+    "jsonrpc": "2.0",
+    "id": 59,
+    "result": {
+      "action": "accept"
+    }
+  }
+}

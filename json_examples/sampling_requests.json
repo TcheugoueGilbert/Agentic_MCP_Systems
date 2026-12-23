@@ -1,0 +1,225 @@
+{
+  "description": "Real sampling traffic captured from the run (patch-generator uses sampling WITH tools)",
+  "request_1_with_tools": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "method": "sampling/createMessage",
+    "params": {
+      "messages": [
+        {
+          "role": "user",
+          "content": {
+            "type": "text",
+            "text": "{\"rule\": \"PY-SECRET\", \"cwe\": \"CWE-798\", \"file\": \"app.py\", \"line\": 10, \"code\": \"API_KEY = \\\"****\\\"\"}"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "lookup_cwe",
+              "input": {
+                "cwe": "CWE-798"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "toolUseId": "call_1",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "CWE-798 Hard-coded credentials: never embed secrets in source"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "systemPrompt": "[task:patch] You are a secure-coding assistant. Reply with JSON only.",
+      "modelPreferences": {
+        "hints": [
+          {
+            "name": "sonnet"
+          }
+        ],
+        "costPriority": 0.3,
+        "speedPriority": 0.2,
+        "intelligencePriority": 0.9
+      },
+      "maxTokens": 400,
+      "includeContext": "none",
+      "tools": [
+        {
+          "name": "lookup_cwe",
+          "description": "Return the title and guidance of a CWE id",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "cwe": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "cwe"
+            ]
+          }
+        }
+      ],
+      "toolChoice": {
+        "mode": "auto"
+      }
+    }
+  },
+  "response_1_toolUse": {
+    "jsonrpc": "2.0",
+    "id": 8,
+    "result": {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "call_1",
+          "name": "lookup_cwe",
+          "input": {
+            "cwe": "CWE-798"
+          }
+        }
+      ],
+      "model": "mock-sonnet",
+      "stopReason": "toolUse"
+    }
+  },
+  "request_2_with_tool_result": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "method": "sampling/createMessage",
+    "params": {
+      "messages": [
+        {
+          "role": "user",
+          "content": {
+            "type": "text",
+            "text": "{\"rule\": \"PY-SECRET\", \"cwe\": \"CWE-798\", \"file\": \"app.py\", \"line\": 10, \"code\": \"API_KEY = \\\"****\\\"\"}"
+          }
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "call_1",
+              "name": "lookup_cwe",
+              "input": {
+                "cwe": "CWE-798"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "toolUseId": "call_1",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "CWE-798 Hard-coded credentials: never embed secrets in source"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "systemPrompt": "[task:patch] You are a secure-coding assistant. Reply with JSON only.",
+      "modelPreferences": {
+        "hints": [
+          {
+            "name": "sonnet"
+          }
+        ],
+        "costPriority": 0.3,
+        "speedPriority": 0.2,
+        "intelligencePriority": 0.9
+      },
+      "maxTokens": 400,
+      "includeContext": "none",
+      "tools": [
+        {
+          "name": "lookup_cwe",
+          "description": "Return the title and guidance of a CWE id",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "cwe": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "cwe"
+            ]
+          }
+        }
+      ],
+      "toolChoice": {
+        "mode": "auto"
+      }
+    }
+  },
+  "response_2_final": {
+    "jsonrpc": "2.0",
+    "id": 9,
+    "result": {
+      "role": "assistant",
+      "content": {
+        "type": "text",
+        "text": "{\"fixed_line\": \"API_KEY = os.environ[\\\"API_KEY\\\"]\", \"extra_imports\": [\"os\"], \"explanation\": \"Read the secret from the environment (or a vault) and rotate the leaked value. (CWE-798 Hard-coded credentials: never embed secrets in source)\", \"confidence\": 0.9}"
+      },
+      "model": "mock-sonnet",
+      "stopReason": "endTurn"
+    }
+  },
+  "request_summary_cost_priority": {
+    "jsonrpc": "2.0",
+    "id": 62,
+    "method": "sampling/createMessage",
+    "params": {
+      "messages": [
+        {
+          "role": "user",
+          "content": {
+            "type": "text",
+            "text": "{\"files\": 6, \"total\": 21, \"critical\": 11, \"high\": 7, \"medium\": 3, \"low\": 0, \"fixed\": 9, \"deferred\": 0, \"tickets\": 9, \"by_category\": {\"code\": 9, \"dependency\": 5, \"infrastructure\": 7}, \"by_severity\": {\"critical\": 11, \"high\": 7, \"medium\": 3, \"low\": 0}, \"approvals\": {\"approvals_requested\": 40, \"approved\": 40, \"denied\": 0, \"blocked_by_guard\": 0}, \"messages\": 175, \"methods\": {\"response\": 101, \"notifications/roots/list_changed\": 5, \"tools/call\": 40, \"roots/list\": 4, \"sampling/createMessage\": 14, \"elicitation/create\": 11}}"
+          }
+        }
+      ],
+      "systemPrompt": "[task:summary] Write a concise executive summary.",
+      "modelPreferences": {
+        "costPriority": 0.8,
+        "speedPriority": 0.6,
+        "intelligencePriority": 0.3
+      },
+      "maxTokens": 300
+    }
+  },
+  "response_summary": {
+    "jsonrpc": "2.0",
+    "id": 62,
+    "result": {
+      "role": "assistant",
+      "content": {
+        "type": "text",
+        "text": "The assessment covered 6 files and found 21 issues (11 critical, 7 high). 9 critical code or dependency issues were fixed after human approval and re-verified; 9 tickets track the remainder. Infrastructure findings were not auto-fixed by policy and need an owner."
+      },
+      "model": "mock-haiku",
+      "stopReason": "endTurn"
+    }
+  }
+}

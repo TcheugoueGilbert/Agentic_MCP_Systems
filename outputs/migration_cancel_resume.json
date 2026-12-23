@@ -1,0 +1,13 @@
+{
+  "cancelled": {
+    "status": "cancelled",
+    "loaded": 12435,
+    "batches": 5
+  },
+  "resumed": {
+    "status": "completed",
+    "loaded": 49743,
+    "rejected": 257,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "request": "Scan my project for security issues and fix critical vulnerabilities",
+  "status": "completed",
+  "outcomes": [
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-SECRET:app.py:10",
+      "rule": "PY-SECRET"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-SQLI:app.py:17",
+      "rule": "PY-SQLI"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-SQLI:app.py:24",
+      "rule": "PY-SQLI"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-EVAL:app.py:31",
+      "rule": "PY-EVAL"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-PICKLE:app.py:38",
+      "rule": "PY-PICKLE"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-SHELL:app.py:45",
+      "rule": "PY-SHELL"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "PY-SECRET:settings.py:2",
+      "rule": "PY-SECRET"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "CVE-2018-18074:requests",
+      "rule": "DEP-CVE"
+    },
+    {
+      "status": "applied",
+      "verified": true,
+      "finding_id": "CVE-2020-14343:pyyaml",
+      "rule": "DEP-CVE"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PY-SECRET:app.py:10",
+      "category": "code",
+      "rule": "PY-SECRET",
+      "severity": "critical",
+      "cwe": "CWE-798",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 10,
+      "code": "API_KEY = \"sk_live_51H8exampleKEY0000demo\"",
+      "snippet": "API_KEY = \"****\"",
+      "message": "Hard-coded credential"
+    },
+    {
+      "id": "PY-SQLI:app.py:17",
+      "category": "code",
+      "rule": "PY-SQLI",
+      "severity": "critical",
+      "cwe": "CWE-89",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 17,
+      "code": "    cur.execute(\"SELECT * FROM users WHERE name = '%s'\" % username)",
+      "snippet": "cur.execute(\"SELECT * FROM users WHERE name = '%s'\" % username)",
+      "message": "SQL query built with string formatting"
+    },
+    {
+      "id": "PY-SQLI:app.py:24",
+      "category": "code",
+      "rule": "PY-SQLI",
+      "severity": "critical",
+      "cwe": "CWE-89",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 24,
+      "code": "    cur.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")",
+      "snippet": "cur.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")",
+      "message": "SQL query built with string formatting"
+    },
+    {
+      "id": "PY-EVAL:app.py:31",
+      "category": "code",
+      "rule": "PY-EVAL",
+      "severity": "critical",
+      "cwe": "CWE-95",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 31,
+      "code": "    result = eval(user_expr)",
+      "snippet": "result = eval(user_expr)",
+      "message": "eval() on dynamic input"
+    },
+    {
+      "id": "PY-PICKLE:app.py:38",
+      "category": "code",
+      "rule": "PY-PICKLE",
+      "severity": "critical",
+      "cwe": "CWE-502",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 38,
+      "code": "    state = pickle.loads(data)",
+      "snippet": "state = pickle.loads(data)",
+      "message": "Unsafe deserialisation with pickle"
+    },
+    {
+      "id": "PY-SHELL:app.py:45",
+      "category": "code",
+      "rule": "PY-SHELL",
+      "severity": "critical",
+      "cwe": "CWE-78",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 45,
+      "code": "    subprocess.run(\"ping -c 1 \" + host, shell=True)",
+      "snippet": "subprocess.run(\"ping -c 1 \" + host, shell=True)",
+      "message": "Shell command built from input"
+    },
+    {
+      "id": "PY-SECRET:settings.py:2",
+      "category": "code",
+      "rule": "PY-SECRET",
+      "severity": "critical",
+      "cwe": "CWE-798",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/settings.py",
+      "line": 2,
+      "code": "DB_PASSWORD = \"hunter2hunter2hunter2\"",
+      "snippet": "DB_PASSWORD = \"****\"",
+      "message": "Hard-coded credential"
+    },
+    {
+      "id": "CVE-2018-18074:requests",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "critical",
+      "cwe": "CWE-522",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 2,
+      "code": "requests==2.19.0",
+      "snippet": "requests==2.19.0",
+      "package": "requests",
+      "installed": "2.19.0",
+      "fixed": "2.20.0",
+      "cve": "CVE-2018-18074",
+      "message": "requests 2.19.0 is affected by CVE-2018-18074: Authorization header sent to a different host after redirect"
+    },
+    {
+      "id": "CVE-2020-14343:pyyaml",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "critical",
+      "cwe": "CWE-20",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 3,
+      "code": "PyYAML==5.3",
+      "snippet": "PyYAML==5.3",
+      "package": "pyyaml",
+      "installed": "5.3",
+      "fixed": "5.4",
+      "cve": "CVE-2020-14343",
+      "message": "pyyaml 5.3 is affected by CVE-2020-14343: arbitrary code execution through full_load/FullLoader"
+    },
+    {
+      "id": "INF-TF-OPENSSH:main.tf:6",
+      "category": "infrastructure",
+      "rule": "INF-TF-OPENSSH",
+      "severity": "critical",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/main.tf",
+      "line": 6,
+      "code": "  cidr_blocks = [\"0.0.0.0/0\"]",
+      "snippet": "cidr_blocks = [\"0.0.0.0/0\"]",
+      "message": "Ingress open to the whole internet"
+    },
+    {
+      "id": "INF-TF-PUBLICS3:main.tf:11",
+      "category": "infrastructure",
+      "rule": "INF-TF-PUBLICS3",
+      "severity": "critical",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/main.tf",
+      "line": 11,
+      "code": "  acl    = \"public-read\"",
+      "snippet": "acl    = \"public-read\"",
+      "message": "Public S3 bucket ACL"
+    },
+    {
+      "id": "PY-DEBUG:app.py:54",
+      "category": "code",
+      "rule": "PY-DEBUG",
+      "severity": "high",
+      "cwe": "CWE-489",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 54,
+      "code": "    app.run(host=\"0.0.0.0\", debug=True)",
+      "snippet": "app.run(host=\"0.0.0.0\", debug=True)",
+      "message": "Debug mode enabled"
+    },
+    {
+      "id": "CVE-2018-1000656:flask",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "high",
+      "cwe": "CWE-400",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 1,
+      "code": "Flask==0.12.2",
+      "snippet": "Flask==0.12.2",
+      "package": "flask",
+      "installed": "0.12.2",
+      "fixed": "0.12.3",
+      "cve": "CVE-2018-1000656",
+      "message": "flask 0.12.2 is affected by CVE-2018-1000656: denial of service through crafted JSON"
+    },
+    {
+      "id": "CVE-2019-10906:jinja2",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "high",
+      "cwe": "CWE-265",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 4,
+      "code": "Jinja2==2.10",
+      "snippet": "Jinja2==2.10",
+      "package": "jinja2",
+      "installed": "2.10",
+      "fixed": "2.10.1",
+      "cve": "CVE-2019-10906",
+      "message": "jinja2 2.10 is affected by CVE-2019-10906: sandbox escape through str.format_map"
+    },
+    {
+      "id": "CVE-2019-11324:urllib3",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "high",
+      "cwe": "CWE-295",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 5,
+      "code": "urllib3==1.24.1",
+      "snippet": "urllib3==1.24.1",
+      "package": "urllib3",
+      "installed": "1.24.1",
+      "fixed": "1.24.2",
+      "cve": "CVE-2019-11324",
+      "message": "urllib3 1.24.1 is affected by CVE-2019-11324: CA certificate verification bypass with custom CA bundle"
+    },
+    {
+      "id": "INF-DOCKER-SECRET:Dockerfile:4",
+      "category": "infrastructure",
+      "rule": "INF-DOCKER-SECRET",
+      "severity": "high",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/Dockerfile",
+      "line": 4,
+      "code": "ENV DB_PASSWORD=supersecretpassword",
+      "snippet": "ENV DB_PASSWORD=****",
+      "message": "Secret baked into image"
+    },
+    {
+      "id": "INF-COMPOSE-PRIV:docker-compose.yml:4",
+      "category": "infrastructure",
+      "rule": "INF-COMPOSE-PRIV",
+      "severity": "high",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/docker-compose.yml",
+      "line": 4,
+      "code": "    privileged: true",
+      "snippet": "privileged: true",
+      "message": "Container runs privileged"
+    },
+    {
+      "id": "INF-TF-NOENC:main.tf:16",
+      "category": "infrastructure",
+      "rule": "INF-TF-NOENC",
+      "severity": "high",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/main.tf",
+      "line": 16,
+      "code": "  encrypted = false",
+      "snippet": "encrypted = false",
+      "message": "Storage encryption disabled"
+    },
+    {
+      "id": "PY-MD5:app.py:50",
+      "category": "code",
+      "rule": "PY-MD5",
+      "severity": "medium",
+      "cwe": "CWE-327",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 50,
+      "code": "    return hashlib.md5(password.encode()).hexdigest()",
+      "snippet": "return hashlib.md5(password.encode()).hexdigest()",
+      "message": "Weak hash function"
+    },
+    {
+      "id": "INF-DOCKER-LATEST:Dockerfile:1",
+      "category": "infrastructure",
+      "rule": "INF-DOCKER-LATEST",
+      "severity": "medium",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/Dockerfile",
+      "line": 1,
+      "code": "FROM python:latest",
+      "snippet": "FROM python:latest",
+      "message": "Unpinned base image tag (:latest)"
+    },
+    {
+      "id": "INF-COMPOSE-HOSTNET:docker-compose.yml:5",
+      "category": "infrastructure",
+      "rule": "INF-COMPOSE-HOSTNET",
+      "severity": "medium",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/docker-compose.yml",
+      "line": 5,
+      "code": "    network_mode: host",
+      "snippet": "network_mode: host",
+      "message": "Host networking enabled"
+    }
+  ],
+  "files": 6,
+  "residual": [
+    {
+      "id": "INF-TF-OPENSSH:main.tf:6",
+      "category": "infrastructure",
+      "rule": "INF-TF-OPENSSH",
+      "severity": "critical",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/main.tf",
+      "line": 6,
+      "code": "  cidr_blocks = [\"0.0.0.0/0\"]",
+      "snippet": "cidr_blocks = [\"0.0.0.0/0\"]",
+      "message": "Ingress open to the whole internet"
+    },
+    {
+      "id": "INF-TF-PUBLICS3:main.tf:11",
+      "category": "infrastructure",
+      "rule": "INF-TF-PUBLICS3",
+      "severity": "critical",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/main.tf",
+      "line": 11,
+      "code": "  acl    = \"public-read\"",
+      "snippet": "acl    = \"public-read\"",
+      "message": "Public S3 bucket ACL"
+    },
+    {
+      "id": "PY-DEBUG:app.py:54",
+      "category": "code",
+      "rule": "PY-DEBUG",
+      "severity": "high",
+      "cwe": "CWE-489",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 54,
+      "code": "    app.run(host=\"0.0.0.0\", debug=True)",
+      "snippet": "app.run(host=\"0.0.0.0\", debug=True)",
+      "message": "Debug mode enabled"
+    },
+    {
+      "id": "CVE-2018-1000656:flask",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "high",
+      "cwe": "CWE-400",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 1,
+      "code": "Flask==0.12.2",
+      "snippet": "Flask==0.12.2",
+      "package": "flask",
+      "installed": "0.12.2",
+      "fixed": "0.12.3",
+      "cve": "CVE-2018-1000656",
+      "message": "flask 0.12.2 is affected by CVE-2018-1000656: denial of service through crafted JSON"
+    },
+    {
+      "id": "CVE-2019-10906:jinja2",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "high",
+      "cwe": "CWE-265",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 4,
+      "code": "Jinja2==2.10",
+      "snippet": "Jinja2==2.10",
+      "package": "jinja2",
+      "installed": "2.10",
+      "fixed": "2.10.1",
+      "cve": "CVE-2019-10906",
+      "message": "jinja2 2.10 is affected by CVE-2019-10906: sandbox escape through str.format_map"
+    },
+    {
+      "id": "CVE-2019-11324:urllib3",
+      "category": "dependency",
+      "rule": "DEP-CVE",
+      "severity": "high",
+      "cwe": "CWE-295",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/requirements.txt",
+      "line": 5,
+      "code": "urllib3==1.24.1",
+      "snippet": "urllib3==1.24.1",
+      "package": "urllib3",
+      "installed": "1.24.1",
+      "fixed": "1.24.2",
+      "cve": "CVE-2019-11324",
+      "message": "urllib3 1.24.1 is affected by CVE-2019-11324: CA certificate verification bypass with custom CA bundle"
+    },
+    {
+      "id": "INF-DOCKER-SECRET:Dockerfile:4",
+      "category": "infrastructure",
+      "rule": "INF-DOCKER-SECRET",
+      "severity": "high",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/Dockerfile",
+      "line": 4,
+      "code": "ENV DB_PASSWORD=supersecretpassword",
+      "snippet": "ENV DB_PASSWORD=****",
+      "message": "Secret baked into image"
+    },
+    {
+      "id": "INF-COMPOSE-PRIV:docker-compose.yml:4",
+      "category": "infrastructure",
+      "rule": "INF-COMPOSE-PRIV",
+      "severity": "high",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/docker-compose.yml",
+      "line": 4,
+      "code": "    privileged: true",
+      "snippet": "privileged: true",
+      "message": "Container runs privileged"
+    },
+    {
+      "id": "INF-TF-NOENC:main.tf:16",
+      "category": "infrastructure",
+      "rule": "INF-TF-NOENC",
+      "severity": "high",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/main.tf",
+      "line": 16,
+      "code": "  encrypted = false",
+      "snippet": "encrypted = false",
+      "message": "Storage encryption disabled"
+    },
+    {
+      "id": "PY-MD5:app.py:50",
+      "category": "code",
+      "rule": "PY-MD5",
+      "severity": "medium",
+      "cwe": "CWE-327",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/app.py",
+      "line": 50,
+      "code": "    return hashlib.md5(password.encode()).hexdigest()",
+      "snippet": "return hashlib.md5(password.encode()).hexdigest()",
+      "message": "Weak hash function"
+    },
+    {
+      "id": "INF-DOCKER-LATEST:Dockerfile:1",
+      "category": "infrastructure",
+      "rule": "INF-DOCKER-LATEST",
+      "severity": "medium",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/Dockerfile",
+      "line": 1,
+      "code": "FROM python:latest",
+      "snippet": "FROM python:latest",
+      "message": "Unpinned base image tag (:latest)"
+    },
+    {
+      "id": "INF-COMPOSE-HOSTNET:docker-compose.yml:5",
+      "category": "infrastructure",
+      "rule": "INF-COMPOSE-HOSTNET",
+      "severity": "medium",
+      "cwe": "CWE-16",
+      "file": "/home/claude/agentic-mcp-security/outputs/assessment/workspace/infra/docker-compose.yml",
+      "line": 5,
+      "code": "    network_mode: host",
+      "snippet": "network_mode: host",
+      "message": "Host networking enabled"
+    }
+  ],
+  "tickets": [
+    {
+      "key": "SEC-1",
+      "title": "[CRITICAL] Ingress open to the whole internet",
+      "severity": "critical",
+      "finding_id": "INF-TF-OPENSSH:main.tf:6",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-2",
+      "title": "[CRITICAL] Public S3 bucket ACL",
+      "severity": "critical",
+      "finding_id": "INF-TF-PUBLICS3:main.tf:11",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-3",
+      "title": "[HIGH] Debug mode enabled",
+      "severity": "high",
+      "finding_id": "PY-DEBUG:app.py:54",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-4",
+      "title": "[HIGH] flask 0.12.2 is affected by CVE-2018-1000656: denial of service through crafted JSON",
+      "severity": "high",
+      "finding_id": "CVE-2018-1000656:flask",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-5",
+      "title": "[HIGH] jinja2 2.10 is affected by CVE-2019-10906: sandbox escape through str.format_map",
+      "severity": "high",
+      "finding_id": "CVE-2019-10906:jinja2",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-6",
+      "title": "[HIGH] urllib3 1.24.1 is affected by CVE-2019-11324: CA certificate verification bypass with custom CA bundle",
+      "severity": "high",
+      "finding_id": "CVE-2019-11324:urllib3",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-7",
+      "title": "[HIGH] Secret baked into image",
+      "severity": "high",
+      "finding_id": "INF-DOCKER-SECRET:Dockerfile:4",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-8",
+      "title": "[HIGH] Container runs privileged",
+      "severity": "high",
+      "finding_id": "INF-COMPOSE-PRIV:docker-compose.yml:4",
+      "team": "AppSec"
+    },
+    {
+      "key": "SEC-9",
+      "title": "[HIGH] Storage encryption disabled",
+      "severity": "high",
+      "finding_id": "INF-TF-NOENC:main.tf:16",
+      "team": "AppSec"
+    }
+  ],
+  "summary": "The assessment covered 6 files and found 21 issues (11 critical, 7 high). 9 critical code or dependency issues were fixed after human approval and re-verified; 9 tickets track the remainder. Infrastructure findings were not auto-fixed by policy and need an owner.",
+  "stats": {
+    "files": 6,
+    "total": 21,
+    "critical": 11,
+    "high": 7,
+    "medium": 3,
+    "low": 0,
+    "fixed": 9,
+    "deferred": 0,
+    "tickets": 9,
+    "by_category": {
+      "code": 9,
+      "dependency": 5,
+      "infrastructure": 7
+    },
+    "by_severity": {
+      "critical": 11,
+      "high": 7,
+      "medium": 3,
+      "low": 0
+    },
+    "approvals": {
+      "approvals_requested": 42,
+      "approved": 42,
+      "denied": 0,
+      "blocked_by_guard": 0
+    },
+    "messages": 181,
+    "methods": {
+      "response": 105,
+      "notifications/roots/list_changed": 5,
+      "tools/call": 41,
+      "roots/list": 4,
+      "sampling/createMessage": 15,
+      "elicitation/create": 11
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "vuln-scanner": [
+    "roots"
+  ],
+  "dependency-auditor": [
+    "roots"
+  ],
+  "infra-reviewer": [
+    "roots"
+  ],
+  "patch-generator": [
+    "sampling",
+    "elicitation",
+    "roots",
+    "delegation"
+  ],
+  "reporting-ticketing": [
+    "sampling",
+    "elicitation"
+  ]
+}

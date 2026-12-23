@@ -1,0 +1,19 @@
+[project]
+name = "agentic-mcp-security"
+version = "1.0.0"
+description = "Multi-agent MCP security assessment with human-in-the-loop control and a resilient migration pipeline"
+requires-python = ">=3.10"
+dependencies = ["matplotlib>=3.8", "numpy>=1.26"]
+
+[project.scripts]
+agentic-mcp = "agentic_mcp.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

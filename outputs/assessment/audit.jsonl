@@ -1,0 +1,52 @@
+{"n": 1, "kind": "approval", "approval": "plan", "server": "orchestrator", "title": "Authorise this plan and scope", "approved": true, "risk": "high"}
+{"n": 2, "kind": "roots_changed", "roots": ["file:///home/claude/agentic-mcp-security/outputs/assessment/workspace"]}
+{"n": 3, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 4, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 5, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 6, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 7, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in app.py:10?\n- API_KEY = \"sk_live_51H8exampleKEY0000demo\"\n+ API_KEY = os.environ[\"API_KEY\"]\nWhy: Read the secret from the environment (or a vault) and rotate the leaked value. (CWE-798 Hard-coded credentials: never embed secrets in source)", "approved": true, "risk": "medium"}
+{"n": 8, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 9, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 10, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 11, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 12, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 13, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in app.py:18?\n- cur.execute(\"SELECT * FROM users WHERE name = '%s'\" % username)\n+ cur.execute(\"SELECT * FROM users WHERE name = ?\", (username,))\nWhy: Use a parameterised query so user input is never concatenated into SQL. (CWE-89 SQL Injection: neutralise special elements in SQL commands)", "approved": true, "risk": "medium"}
+{"n": 14, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 15, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 16, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 17, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 18, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 19, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in app.py:25?\n- cur.execute(f\"DELETE FROM sessions WHERE token = '{token}'\")\n+ cur.execute(\"DELETE FROM sessions WHERE token = ?\", (token,))\nWhy: Use a parameterised query so user input is never concatenated into SQL. (CWE-89 SQL Injection: neutralise special elements in SQL commands)", "approved": true, "risk": "medium"}
+{"n": 20, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 21, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 22, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 23, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 24, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 25, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in app.py:32?\n- result = eval(user_expr)\n+ result = ast.literal_eval(user_expr)\nWhy: literal_eval only accepts Python literals and cannot execute code. (CWE-95 Eval injection: do not evaluate untrusted input as code)", "approved": true, "risk": "medium"}
+{"n": 26, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 27, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 28, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 29, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 30, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 31, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in app.py:40?\n- state = pickle.loads(data)\n+ state = json.loads(data)\nWhy: Replace pickle (arbitrary code execution) with a data-only format such as JSON. (CWE-502 Deserialisation of untrusted data)", "approved": true, "risk": "medium"}
+{"n": 32, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 33, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 34, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 35, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 36, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 37, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in app.py:48?\n- subprocess.run(\"ping -c 1 \" + host, shell=True)\n+ subprocess.run([\"ping\", \"-c\", \"1\", host], shell=False, check=False)\nWhy: Pass an argument list and disable the shell to prevent command injection. (CWE-78 OS command injection: avoid invoking a shell with user input)", "approved": true, "risk": "medium"}
+{"n": 38, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 39, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 40, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 41, "kind": "approval", "approval": "sampling_request", "server": "patch-generator", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 42, "kind": "approval", "approval": "sampling_response", "server": "patch-generator", "title": "Review the completion before it returns", "approved": true, "risk": "low"}
+{"n": 43, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in settings.py:2?\n- DB_PASSWORD = \"hunter2hunter2hunter2\"\n+ DB_PASSWORD = os.environ[\"DB_PASSWORD\"]\nWhy: Read the secret from the environment (or a vault) and rotate the leaked value. (CWE-798 Hard-coded credentials: never embed secrets in source)", "approved": true, "risk": "medium"}
+{"n": 44, "kind": "delegation", "src": "patch-generator", "dst": "vuln-scanner", "tool": "scan_codebase"}
+{"n": 45, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in requirements.txt:2?\n- requests==2.19.0\n+ requests==2.20.0\nWhy: Upgrade requests to 2.20.0 (CVE-2018-18074)", "approved": true, "risk": "medium"}
+{"n": 46, "kind": "delegation", "src": "patch-generator", "dst": "dependency-auditor", "tool": "audit_dependencies"}
+{"n": 47, "kind": "approval", "approval": "elicitation", "server": "patch-generator", "title": "Apply fix in requirements.txt:3?\n- PyYAML==5.3\n+ pyyaml==5.4\nWhy: Upgrade pyyaml to 5.4 (CVE-2020-14343)", "approved": true, "risk": "medium"}
+{"n": 48, "kind": "delegation", "src": "patch-generator", "dst": "dependency-auditor", "tool": "audit_dependencies"}
+{"n": 49, "kind": "approval", "approval": "url_elicitation", "server": "reporting-ticketing", "title": "Authorise the ticketing system (opens your browser)", "approved": true, "risk": "high"}
+{"n": 50, "kind": "approval", "approval": "elicitation", "server": "reporting-ticketing", "title": "12 findings are not fixed. Create tickets?", "approved": true, "risk": "medium"}
+{"n": 51, "kind": "approval", "approval": "sampling_request", "server": "reporting-ticketing", "title": "Server asks the LLM for a completion", "approved": true, "risk": "medium"}
+{"n": 52, "kind": "approval", "approval": "sampling_response", "server": "reporting-ticketing", "title": "Review the completion before it returns", "approved": true, "risk": "low"}

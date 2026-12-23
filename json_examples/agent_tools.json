@@ -1,0 +1,132 @@
+{
+  "vuln-scanner": [
+    {
+      "name": "scan_codebase",
+      "description": "Scan Python files under a root for vulnerabilities",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ],
+  "dependency-auditor": [
+    {
+      "name": "audit_dependencies",
+      "description": "Audit requirements*.txt under a root",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ],
+  "infra-reviewer": [
+    {
+      "name": "review_infrastructure",
+      "description": "Review infrastructure files under a root",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    }
+  ],
+  "patch-generator": [
+    {
+      "name": "propose_patch",
+      "description": "Ask the host LLM (sampling) for a fix",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "finding": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "finding"
+        ]
+      }
+    },
+    {
+      "name": "propose_dependency_fix",
+      "description": "Propose a version bump for a vulnerable dependency",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "finding": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "finding"
+        ]
+      }
+    },
+    {
+      "name": "apply_patch",
+      "description": "Apply a proposed patch after user confirmation (elicitation)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "patch"
+        ]
+      }
+    }
+  ],
+  "reporting-ticketing": [
+    {
+      "name": "generate_report",
+      "description": "Summarise the assessment with the host LLM (sampling)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "stats": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "stats"
+        ]
+      }
+    },
+    {
+      "name": "create_tickets",
+      "description": "Create tickets after user confirmation (elicitation)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "findings": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings"
+        ]
+      }
+    }
+  ]
+}

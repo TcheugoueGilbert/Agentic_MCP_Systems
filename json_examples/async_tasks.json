@@ -1,0 +1,259 @@
+{
+  "description": "Task-augmented tools/call, tasks/get, tasks/result, tasks/cancel and notifications",
+  "messages": [
+    {
+      "jsonrpc": "2.0",
+      "id": 66,
+      "method": "tools/call",
+      "params": {
+        "name": "run_migration",
+        "arguments": {
+          "records": 0
+        },
+        "task": {
+          "ttl": 3600000
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 66,
+      "result": {
+        "task": {
+          "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+          "status": "working",
+          "statusMessage": "Migration started",
+          "createdAt": "2026-11-23T19:31:41Z",
+          "lastUpdatedAt": "2026-11-23T19:31:41Z",
+          "ttl": 3600000,
+          "pollInterval": 1000
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 67,
+      "method": "tasks/get",
+      "params": {
+        "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 67,
+      "result": {
+        "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+        "status": "working",
+        "statusMessage": "Migration started",
+        "createdAt": "2026-11-23T19:31:41Z",
+        "lastUpdatedAt": "2026-11-23T19:31:41Z",
+        "ttl": 3600000,
+        "pollInterval": 1000,
+        "progress": {
+          "progress": 0,
+          "total": 0
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 68,
+      "method": "tasks/result",
+      "params": {
+        "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 68,
+      "result": {
+        "isError": false,
+        "structuredContent": {
+          "status": "completed",
+          "loaded": 19890,
+          "rejected": 110
+        },
+        "_meta": {
+          "io.modelcontextprotocol/related-task": {
+            "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7"
+          }
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 69,
+      "method": "tasks/get",
+      "params": {
+        "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 69,
+      "result": {
+        "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+        "status": "completed",
+        "statusMessage": "Migration completed: 19890 rows loaded",
+        "createdAt": "2026-11-23T19:31:41Z",
+        "lastUpdatedAt": "2026-11-23T19:31:41Z",
+        "ttl": 3600000,
+        "pollInterval": 1000,
+        "progress": {
+          "progress": 20000,
+          "total": 20000,
+          "message": "batch 8 committed"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 70,
+      "method": "tools/call",
+      "params": {
+        "name": "run_migration",
+        "arguments": {
+          "records": 0
+        },
+        "task": {
+          "ttl": 3600000
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 70,
+      "result": {
+        "task": {
+          "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b",
+          "status": "working",
+          "statusMessage": "Migration started",
+          "createdAt": "2026-11-23T19:31:41Z",
+          "lastUpdatedAt": "2026-11-23T19:31:41Z",
+          "ttl": 3600000,
+          "pollInterval": 1000
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 71,
+      "method": "tasks/cancel",
+      "params": {
+        "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 71,
+      "result": {
+        "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b",
+        "status": "working",
+        "statusMessage": "Migration started",
+        "createdAt": "2026-11-23T19:31:41Z",
+        "lastUpdatedAt": "2026-11-23T19:31:41Z",
+        "ttl": 3600000,
+        "pollInterval": 1000
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 72,
+      "method": "tasks/result",
+      "params": {
+        "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 72,
+      "result": {
+        "isError": true,
+        "structuredContent": {
+          "status": "cancelled",
+          "loaded": 0,
+          "rejected": 0
+        },
+        "_meta": {
+          "io.modelcontextprotocol/related-task": {
+            "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b"
+          }
+        }
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/progress",
+      "params": {
+        "progressToken": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+        "progress": 17500,
+        "total": 20000,
+        "message": "batch 7 committed"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/progress",
+      "params": {
+        "progressToken": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+        "progress": 20000,
+        "total": 20000,
+        "message": "batch 8 committed"
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/tasks/status",
+      "params": {
+        "task": {
+          "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+          "status": "completed",
+          "statusMessage": "Migration completed: 19890 rows loaded",
+          "createdAt": "2026-11-23T19:31:41Z",
+          "lastUpdatedAt": "2026-11-23T19:31:41Z",
+          "ttl": 3600000,
+          "pollInterval": 1000
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/tasks/status",
+      "params": {
+        "task": {
+          "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b",
+          "status": "cancelled",
+          "statusMessage": "Migration cancelled: 0 rows loaded",
+          "createdAt": "2026-11-23T19:31:41Z",
+          "lastUpdatedAt": "2026-11-23T19:31:41Z",
+          "ttl": 3600000,
+          "pollInterval": 1000
+        }
+      }
+    }
+  ],
+  "list": {
+    "tasks": [
+      {
+        "taskId": "7568c7d0-ad54-449e-b041-063290dcf2f7",
+        "status": "completed",
+        "statusMessage": "Migration completed: 19890 rows loaded",
+        "createdAt": "2026-11-23T19:31:41Z",
+        "lastUpdatedAt": "2026-11-23T19:31:41Z",
+        "ttl": 3600000,
+        "pollInterval": 1000
+      },
+      {
+        "taskId": "fdd39374-c228-4793-909f-35aa9ddc267b",
+        "status": "cancelled",
+        "statusMessage": "Migration cancelled: 0 rows loaded",
+        "createdAt": "2026-11-23T19:31:41Z",
+        "lastUpdatedAt": "2026-11-23T19:31:41Z",
+        "ttl": 3600000,
+        "pollInterval": 1000
+      }
+    ]
+  }
+}

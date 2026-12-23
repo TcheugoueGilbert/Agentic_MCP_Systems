@@ -1,0 +1,5 @@
+{
+  "1_malicious_sampling": "sampling request blocked by injection guard: instruction override, secret exfiltration",
+  "2_elicitation_phishing": "field 'aws_access_key_id' asks for sensitive data (credentials must never use elicitation)",
+  "3_roots_violation": "BoundaryViolation: blocked"
+}

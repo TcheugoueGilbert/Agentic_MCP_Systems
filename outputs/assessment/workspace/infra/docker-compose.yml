@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    privileged: true
+    network_mode: host
+    ports:
+      - "0.0.0.0:5000:5000"

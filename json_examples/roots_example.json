@@ -1,0 +1,23 @@
+{
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "roots/list"
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "roots": [
+        {
+          "uri": "file:///home/claude/agentic-mcp-security/outputs/assessment/workspace",
+          "name": "project"
+        }
+      ]
+    }
+  },
+  "list_changed": {
+    "jsonrpc": "2.0",
+    "method": "notifications/roots/list_changed"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"package": "PyYAML", "fixed": "5.4", "cve": "CVE-2020-14343", "severity": "critical", "cwe": "CWE-20",
+   "summary": "arbitrary code execution through full_load/FullLoader"},
+  {"package": "requests", "fixed": "2.20.0", "cve": "CVE-2018-18074", "severity": "critical", "cwe": "CWE-522",
+   "summary": "Authorization header sent to a different host after redirect"},
+  {"package": "Jinja2", "fixed": "2.10.1", "cve": "CVE-2019-10906", "severity": "high", "cwe": "CWE-265",
+   "summary": "sandbox escape through str.format_map"},
+  {"package": "urllib3", "fixed": "1.24.2", "cve": "CVE-2019-11324", "severity": "high", "cwe": "CWE-295",
+   "summary": "CA certificate verification bypass with custom CA bundle"},
+  {"package": "Flask", "fixed": "0.12.3", "cve": "CVE-2018-1000656", "severity": "high", "cwe": "CWE-400",
+   "summary": "denial of service through crafted JSON"}
+]

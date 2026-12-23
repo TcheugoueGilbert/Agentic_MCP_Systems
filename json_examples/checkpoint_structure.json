@@ -1,0 +1,20 @@
+{
+  "description": "On-disk checkpoint envelope: signed body + HMAC-SHA256 (key stored outside the file)",
+  "file": {
+    "body": "{\"seq\": 30, \"state\": {\"batch_size\": 1250, \"batches_done\": 30, \"extracted\": 50000, \"loaded\": 49743, \"next_offset\": 50000, \"phase\": \"CHECKPOINTING\", \"rejected\": 257, \"run_id\": \"run-1\"}}",
+    "hmac": "437077e467ce2938e31bc5dcec5cca774baaade307a00fd25217320086c40c7b"
+  },
+  "body_decoded": {
+    "seq": 30,
+    "state": {
+      "batch_size": 1250,
+      "batches_done": 30,
+      "extracted": 50000,
+      "loaded": 49743,
+      "next_offset": 50000,
+      "phase": "CHECKPOINTING",
+      "rejected": 257,
+      "run_id": "run-1"
+    }
+  }
+}

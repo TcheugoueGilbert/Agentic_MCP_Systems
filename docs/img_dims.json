@@ -1,0 +1,67 @@
+{
+ "multi_agent_architecture": {
+  "path": "/home/claude/agentic-mcp-security/diagrams/multi_agent_architecture.png",
+  "w": 1773,
+  "h": 1018
+ },
+ "orchestration_pattern": {
+  "path": "/home/claude/agentic-mcp-security/diagrams/orchestration_pattern.png",
+  "w": 1541,
+  "h": 949
+ },
+ "sampling_flow": {
+  "path": "/home/claude/agentic-mcp-security/diagrams/sampling_flow.png",
+  "w": 1425,
+  "h": 1064
+ },
+ "workflow_trace": {
+  "path": "/home/claude/agentic-mcp-security/diagrams/workflow_trace.png",
+  "w": 1657,
+  "h": 1249
+ },
+ "human_in_loop_flowchart": {
+  "path": "/home/claude/agentic-mcp-security/diagrams/human_in_loop_flowchart.png",
+  "w": 1425,
+  "h": 1180
+ },
+ "state_machine": {
+  "path": "/home/claude/agentic-mcp-security/diagrams/state_machine.png",
+  "w": 1541,
+  "h": 926
+ },
+ "chart_migration_timeline": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_migration_timeline.png",
+  "w": 1020,
+  "h": 570
+ },
+ "chart_approvals": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_approvals.png",
+  "w": 930,
+  "h": 480
+ },
+ "chart_messages": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_messages.png",
+  "w": 930,
+  "h": 510
+ },
+ "chart_throughput": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_throughput.png",
+  "w": 930,
+  "h": 510
+ },
+ "chart_severity": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_severity.png",
+  "w": 930,
+  "h": 540
+ },
+ "chart_retries": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_retries.png",
+  "w": 930,
+  "h": 480
+ },
+ "chart_before_after": {
+  "path": "/home/claude/agentic-mcp-security/outputs/charts/chart_before_after.png",
+  "w": 930,
+  "h": 540
+ }
+}
